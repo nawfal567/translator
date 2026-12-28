@@ -6,6 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o "*.zip"
+      - run: |
+          F=app/src/main/java/com/arab/translator
+          sed -i 's/"العربية الفصحى"};/"العربية الفصحى", "الإنجليزية"};/' $F/OverlayService.java
+          sed -i 's/into this Arabic variety: /into this language or Arabic dialect: /' $F/OverlayService.java
+          sed -i 's/gemini-flash-latest/gemini-3.5-flash-lite/g' $F/*.java
+          grep -q "الإنجليزية" $F/OverlayService.java
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
